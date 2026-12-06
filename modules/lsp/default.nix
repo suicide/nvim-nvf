@@ -8,6 +8,7 @@
     ./nix.nix
 
     ./markdown.nix
+    ./tex.nix
     ./yaml.nix
 
     ./bash.nix
