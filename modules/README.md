@@ -25,7 +25,7 @@ This directory contains the modular configuration for Neovim, split by concern.
 | `surround.nix` | Surround actions (quotes, brackets). |
 | `telescope.nix` | Fuzzy finder configuration. |
 | `treesitter.nix` | Syntax highlighting and parsing. |
-| `undotree.nix` | Undo history visualizer. |
+| `undotree.nix` | Undo history visualizer and persistent undo. |
 
 ## Customization
 
@@ -39,3 +39,19 @@ config.vim.someModule = {
 ```
 
 If you are using this flake as an input, you can override these settings via `extraConfig` without modifying these files directly.
+
+### Persistent Undo
+
+`undotree.nix` persists undo history across Neovim restarts and enables it by default. It exposes:
+
+```nix
+__cfg.undo = {
+  # Set to false to keep undo history only for the current session.
+  enable = true;
+  # Home-relative directory, resolved against `$HOME` at Neovim startup.
+  directory = ".vim/undodir";
+};
+```
+
+The directory must be persisted by your system configuration if you want undo
+history to survive reboots.
